@@ -1,0 +1,14 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+<h1>Последние новости</h1>
+
+{% for item in articles %}
+<div class="news-card">
+    <span class="news-category">{{ item.category }}</span>
+        <h2><a href="/news/{{ item.id }}/">{{ item.title }}</a></h2>
+    <p class="news-date">{{ item.date }}</p>
+    <p class="news-text">{{ item.text }}</p>
+</div>
+{% endfor %}
+{% endblock %}

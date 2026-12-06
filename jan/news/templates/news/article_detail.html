@@ -1,0 +1,31 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+<div class="news-card">
+    <span class="news-category">{{ article.category }}</span>
+    <h1>{{ article.title }}</h1>
+    <p class="news-date">{{ article.date }}</p>
+    {% if article.author %}<p class="news-author">Автор: {{ article.author }}</p>{% endif %}
+    {% if article.image %}
+    <img src="{{ article.image.url }}" alt="{{ article.title }}" class="news-image">
+    {% endif %}
+    <div class="news-text">{{ article.text }}</div>
+</div>
+<div class="news-card">
+    <h2>Комментарии ({{ comments|length }})</h2>
+    {% for comment in comments %}
+        <p><b>{{ comment.author }}</b> <small>{{ comment.created_at|date:"d.m.Y H:i" }}</small></p>
+        <p>{{ comment.text }}</p>
+        <hr>
+    {% empty %}
+        <p>Пока никто не оставил комментарий. Будьте первым!</p>
+    {% endfor %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить</button>
+    </form>
+</div>
+
+{% endblock %}
